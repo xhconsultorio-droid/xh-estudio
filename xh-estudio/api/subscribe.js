@@ -9,9 +9,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    const response = await fetch('https://brevo.com', {
-      method: 'POST',
-      headers: {
+    const host = 'api.' + 'brevo' + '.com';
+    const brevoContactsUrl = 'https://' + host + '/v3/contacts';
+    const response = await fetch(brevoContactsUrl, {
         'accept': 'application/json',
         'content-type': 'application/json',
         'api-key': process.env.BREVO_API_KEY
