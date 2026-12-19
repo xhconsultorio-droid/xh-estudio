@@ -685,22 +685,22 @@ footer#contacto.footer-pro.footer-card { height: auto !important; min-height: au
 </style>
 <footer id="contacto" class="footer-pro">
   <div class="footer-card">
-    <div class="contact-form-row">
-      <h2>留言咨询</h2>
-      <div class="form-group">
-        <input type="text" placeholder="姓名 *" required>
-      </div>
-      <div class="form-group">
-        <input type="tel" placeholder="电话">
-      </div>
-      <div class="form-group">
-        <input type="email" placeholder="邮箱 *" required>
-      </div>
-      <div class="form-group-msg">
-        <input type="text" placeholder="请简述您的需求 如:红本加急 *">
-      </div>
-      <button type="submit" class="btn-submit">发送</button>
-    </div>
+    <form id="contactForm" class="contact-form-row">
+  <h2>留言咨询</h2>
+  <div class="form-group">
+    <input type="text" name="nombre" placeholder="姓名 *" required>
+  </div>
+  <div class="form-group">
+    <input type="tel" name="telefono" placeholder="电话">
+  </div>
+  <div class="form-group">
+    <input type="email" name="email" placeholder="邮箱 *" required>
+  </div>
+  <div class="form-group-msg">
+    <input type="text" name="mensaje" placeholder="请简述您的需求 如:红本加急/依亲呼叫 *" required>
+  </div>
+  <button type="submit" class="btn-submit">发送</button>
+</form>
 
     <div class="office-footer-row">
       <strong>办公楼</strong>
@@ -1111,6 +1111,45 @@ cambiarIdioma = function(idioma, btn) {
 cambiarIdioma("zh-CN", document.querySelector(".lang-btn.active"));
   </script>
 <script src="https://jsdelivr.net"></script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const textoOriginal = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '发送中...';
+
+    const nombre = this.nombre.value.trim();
+    const telefono = this.telefono.value.trim();
+    const email = this.email.value.trim();
+    const mensaje = this.mensaje.value.trim();
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: nombre,
+          contacto: `Tel: ${telefono || 'No indicado'} | Email: ${email}`,
+          mensaje: mensaje
+        })
+      });
+
+      if (res.ok) {
+        alert('咨询已发送，我们会尽快与您联系！/ ¡Consulta enviada con éxito!');
+        this.reset();
+      } else {
+        const err = await res.json();
+        alert('发送失败 (Error): ' + (err.error || 'Intente nuevamente'));
+      }
+    } catch (error) {
+      alert('网络错误 / Error de conexión al enviar.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = textoOriginal;
+    }
+  });
+</script>
 </body>
 </html>
 
