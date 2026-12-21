@@ -1103,6 +1103,7 @@ const convTW = OpenCC.Converter({ from: 'cn', to: 'tw' });
 const origCambiarIdioma = cambiarIdioma;
 cambiarIdioma = function(idioma, btn) {
   origCambiarIdioma(idioma, btn);
+  actualizarWhatsApp(idioma);
   if (idioma === 'zh-TW') {
     const htmlConv = OpenCC.HTMLConverter(convTW, document.body, 'zh-CN', 'zh-TW');
     htmlConv.convert();
