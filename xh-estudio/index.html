@@ -415,13 +415,11 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
       <polyline points="12 5 19 12 12 19"></polyline>
     </svg>
   </div>
- <form action="https://api.web3forms.com/submit" method="POST" class="sub-form" style="display: flex; flex: 1; gap: 8px; margin: 0;">
-    <input type="hidden" name="access_key" value="d582b795-2523-432e-8c46-3ae6efc053bc">
-    <input type="hidden" name="subject" value="Nueva suscripción a noticias - XH Estudio">
-    <input type="email" name="Email_Suscriptor" placeholder="Email / 邮箱 *" required class="sub-input" style="flex: 1; min-width: 0;">
-    <button type="submit" data-k="sub_btn" class="sub-button" style="white-space: nowrap;">關注</button>
-  </form>
-</div>
+<form id="newsletterForm" class="sub-form" style="display: flex; flex: 1; gap: 8px; margin: 0;">
+  <input type="email" id="newsletterEmail" name="Email_Suscriptor" placeholder="Email / 邮箱 *" required class="sub-input" style="flex: 1; min-width: 0;">
+  <button type="submit" data-k="sub_btn" class="sub-button" style="white-space: nowrap;">關注</button>
+</form>
+<p id="newsletterMsg" style="display:none; color:#15803d; margin-top:8px; font-size:0.9rem; font-weight:500;"></p></div>
 </aside>
 </section>
   <style>
@@ -1150,6 +1148,35 @@ cambiarIdioma("zh-CN", document.querySelector(".lang-btn.active"));
       btn.textContent = textoOriginal;
     }
   });
+  const newsletterForm = document.getElementById('newsletterForm');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('newsletterEmail').value;
+    const msgEl = document.getElementById('newsletterMsg');
+    const idioma = document.documentElement.lang || 'zh-TW';
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) {
+        newsletterForm.reset();
+        if (idioma === 'zh-CN') msgEl.textContent = '感谢您的订阅！';
+        else if (idioma === 'es') msgEl.textContent = '¡Gracias por suscribirse!';
+        else msgEl.textContent = '感謝您的訂閱！';
+        msgEl.style.display = 'block';
+      } else {
+        throw new Error('Error');
+      }
+    } catch (err) {
+      msgEl.textContent = idioma === 'es' ? 'Error al suscribir. Intentá de nuevo.' : '訂閱失敗，請重試。';
+      msgEl.style.display = 'block';
+    }
+  });
+}
 </script>
 </body>
 </html>
