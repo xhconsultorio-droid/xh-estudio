@@ -1019,12 +1019,12 @@ window.open(baseWa + texto, "_blank", "noopener,noreferrer");
       status.textContent = (textos[idioma] && textos[idioma].f_sent) || "Enviado";
       status.style.display = "block";
       e.target.reset();
-    } function actualizarWhatsApp(idioma) {
-  var waBtn = document.querySelector('.wa-pill');
-  var texto = (textos[idioma] && textos[idioma].wa_msg) || "hola queria consultar : ";
-  if (waBtn) {
-    waBtn.href = "https://" + "wa.me/" + "5491131561248" + "?text=" + encodeURIComponent(texto);
-  }
+    } 
+   function actualizarWhatsApp(idioma) {
+    var texto = (textos[idioma] && textos[idioma].wa_msg) || "Hola, quería hacer una consulta: ";
+    document.querySelectorAll('.wa-btn-inline, a[href*="wa.me"]').forEach(function(waBtn) {
+      waBtn.href = "https://wa.me/5491131561248?text=" + encodeURIComponent(texto);
+    });
 }
 function abrirCompartir(e, btn) {
   e.stopPropagation();
