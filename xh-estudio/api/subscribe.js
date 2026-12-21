@@ -22,7 +22,7 @@ export default async function handler(req, res) {
       headers,
       body: JSON.stringify({
         email: email,
-        listIds:,
+        listIds:[2] ,
         updateEnabled: true
       })
     });
