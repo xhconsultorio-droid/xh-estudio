@@ -309,13 +309,28 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
     text-shadow: 0 0 8px rgba(14, 165, 233, 0.55);
   }
 }
-/* Botón azul para el formulario de consulta */
+/* Botón azul con parpadeo para el formulario de consulta */
+@keyframes parpadeoBoton {
+  0%, 100% {
+    background-color: #2b6cb0;
+    box-shadow: 0 0 0 rgba(43, 108, 176, 0);
+    transform: scale(1);
+  }
+  50% {
+    background-color: #1d4ed8;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.7);
+    transform: scale(1.015);
+  }
+}
+
 #news-list button[onclick*="enviarConsultaDonacion"] {
   background: #2b6cb0 !important;
   color: #ffffff !important;
   font-size: 14px !important;
   padding: 10px 16px !important;
   border-radius: 20px !important;
+  border: none !important;
+  animation: parpadeoBoton 1.8s infinite ease-in-out !important;
 }
    /* Todas las imágenes de noticias proporcionales */
 #news-list img {
