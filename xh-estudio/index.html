@@ -1189,7 +1189,6 @@ if (newsletterForm) {
     }
   });
 }
-</script>
   async function enviarConsultaDonacion(lang) {
   const u = document.querySelector(`input[name="ubicacion_${lang}"]:checked`)?.value || "未选择";
   const e = document.querySelector(`input[name="estado_${lang}"]:checked`)?.value || "未选择";
@@ -1225,6 +1224,7 @@ if (newsletterForm) {
     msgEl.textContent = lang === "tw" ? "❌ 發送失敗，請稍後再試。" : "❌ 发送失败，请稍后再试。";
   }
 }
+</script>
 </body>
 </html>
 
