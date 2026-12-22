@@ -1190,6 +1190,41 @@ if (newsletterForm) {
   });
 }
 </script>
+  async function enviarConsultaDonacion(lang) {
+  const u = document.querySelector(`input[name="ubicacion_${lang}"]:checked`)?.value || "未选择";
+  const e = document.querySelector(`input[name="estado_${lang}"]:checked`)?.value || "未选择";
+  const o = document.querySelector(`input[name="objetivo_${lang}"]:checked`)?.value || "未选择";
+  const contacto = document.getElementById(`contacto_${lang}`).value.trim();
+  const msgEl = document.getElementById(`msg_donacion_${lang}`);
+
+  if (!contacto) {
+    msgEl.style.color = "#e53e3e";
+    msgEl.textContent = lang === "tw" ? "請填寫您的聯絡方式（微信/電話/郵箱）。" : "请填写您的联系方式（微信/电话/邮箱）。";
+    return;
+  }
+
+  msgEl.style.color = "#2b6cb0";
+  msgEl.textContent = lang === "tw" ? "正在發送..." : "正在发送...";
+
+  const mensaje = `【未成年子女赠与购房咨询】\n• 地区: ${u}\n• 产权状态: ${e}\n• 主要目的: ${o}`;
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: "Consulta Web - Donación Menores", contacto, mensaje })
+    });
+    if (res.ok) {
+      msgEl.style.color = "#2f855a";
+      msgEl.textContent = lang === "tw" ? "✅ 已收到您的資訊，律師將盡快與您聯繫！" : "✅ 已收到您的信息，律师将尽快与您联系！";
+    } else {
+      throw new Error();
+    }
+  } catch {
+    msgEl.style.color = "#e53e3e";
+    msgEl.textContent = lang === "tw" ? "❌ 發送失敗，請稍後再試。" : "❌ 发送失败，请稍后再试。";
+  }
+}
 </body>
 </html>
 
