@@ -1270,19 +1270,24 @@ if (newsletterForm) {
     msgEl.textContent = lang === "tw" ? "❌ 發送失敗，請稍後再試。" : "❌ 发送失败，请稍后再试。";
   }
 }
-  window.addEventListener('DOMContentLoaded', function() {
-  var params = new URLSearchParams(window.location.search);
-  var nIdx = params.get('noticia');
-  if (nIdx !== null) {
-    var art = document.querySelector('#news-list .news-entry[data-idx="' + nIdx + '"]');
-    if (art) {
-      var h3 = art.querySelector('h3');
-      var body = art.querySelector('div[style*="display: none"]');
-      if (body) body.style.display = 'block';
-      if (h3) document.title = h3.innerText.trim() + ' | XH 律師事務所';
-      art.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ window.addEventListener('load', function() {
+  setTimeout(function() {
+    var params = new URLSearchParams(window.location.search);
+    var nIdx = params.get('noticia');
+    if (nIdx !== null) {
+      var art = document.querySelector('#news-list .news-entry[data-idx="' + nIdx + '"]');
+      if (art) {
+        var h3 = art.querySelector('h3');
+        var body = art.querySelector('div[style*="display: none"]') || art.querySelector('div:last-of-type');
+        if (body) body.style.display = 'block';
+        if (h3) document.title = h3.innerText.trim() + ' | XH 律師事務所';
+        art.style.backgroundColor = '#fef9c3';
+        art.style.transition = 'background-color 1.5s ease';
+        art.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function() { art.style.backgroundColor = ''; }, 3000);
+      }
     }
-  }
+  }, 400);
 });
 </script>
 </body>
