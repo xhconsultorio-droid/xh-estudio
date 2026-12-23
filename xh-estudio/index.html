@@ -1086,7 +1086,7 @@ function abrirCompartir(e, btn) {
   document.querySelectorAll('.share-menu').forEach(function(m) { if (m !== menu) m.classList.remove('show'); });
   menu.classList.toggle('show');
 }
-
+function enviarRed(btn, tipo) {
  var wrap = btn.closest('.share-wrap');
   var tarjeta = wrap.parentElement;
   var idx = tarjeta.getAttribute('data-idx') || 0;
