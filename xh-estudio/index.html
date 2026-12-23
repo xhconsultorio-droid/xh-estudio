@@ -1100,9 +1100,18 @@ function enviarRed(btn, tipo) {
     window.open('https://' + 'wa.me/?text=' + mensaje, '_blank');
   } else if (tipo === 'mail') {
     window.location.href = 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + mensaje;
-  } else if (tipo === 'wx') {
+   } else if (tipo === 'wx') {
     navigator.clipboard.writeText(textoCompleto);
-    alert('已複製文章標題與連結！請打開微信 (WeChat) 貼上發送給好友。\n(Título y link copiados: pegalo en WeChat)');
+    if (navigator.share) {
+      navigator.share({
+        title: titulo,
+        text: '📰 ' + titulo,
+        url: url
+      }).catch(function() {});
+    } else {
+      alert('已複製文章標題與連結！請在微信 (WeChat) 中貼上發送。\n(Título y link copiados: pegalo en WeChat)');
+      window.location.href = 'weixin://';
+    }
   } else {
     navigator.clipboard.writeText(textoCompleto);
     var orig = btn.innerText;
