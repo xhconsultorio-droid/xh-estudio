@@ -977,7 +977,7 @@ function renderNoticias(idioma) {
       }
     }
     var descTxt = n.desc[idioma] || n.desc["zh-TW"] || "";
-    var htmlItem = '<article class="news-entry">' +
+    var htmlItem = '<article class="news-entry" data-idx="' + i + '">' +
       '<div class="share-wrap">' +
         '<button type="button" class="share-btn" onclick="abrirCompartir(event, this)">分享 / Compartir ▾</button>' +
         '<div class="share-menu">' +
@@ -1087,22 +1087,24 @@ function abrirCompartir(e, btn) {
   menu.classList.toggle('show');
 }
 
-function enviarRed(btn, tipo) {
-  var wrap = btn.closest('.share-wrap');
+ var wrap = btn.closest('.share-wrap');
   var tarjeta = wrap.parentElement;
-  var texto = tarjeta.innerText.replace(wrap.innerText, '').trim();
-  var url = window.location.origin + window.location.pathname + '#noticias';
-  var mensaje = encodeURIComponent(texto + '\n' + url);
+  var idx = tarjeta.getAttribute('data-idx') || 0;
+  var h3 = tarjeta.querySelector('h3');
+  var titulo = h3 ? h3.innerText.trim() : 'XH 律師事務所 - 最新動態';
+  var url = window.location.origin + window.location.pathname + '?noticia=' + idx;
+  var textoCompleto = '📰 ' + titulo + '\n👉 ' + url;
+  var mensaje = encodeURIComponent(textoCompleto);
 
   if (tipo === 'wa') {
     window.open('https://' + 'wa.me/?text=' + mensaje, '_blank');
   } else if (tipo === 'mail') {
-    window.location.href = 'mailto:?subject=' + encodeURIComponent('XH 律師事務所 - 最新動態') + '&body=' + mensaje;
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + mensaje;
   } else if (tipo === 'wx') {
-    navigator.clipboard.writeText(texto + '\n' + url);
-    alert('已複製文章內容與連結！請打開微信 (WeChat) 貼上發送給好友。\n(Contenido copiado: pegalo en WeChat)');
+    navigator.clipboard.writeText(textoCompleto);
+    alert('已複製文章標題與連結！請打開微信 (WeChat) 貼上發送給好友。\n(Título y link copiados: pegalo en WeChat)');
   } else {
-    navigator.clipboard.writeText(texto + '\n' + url);
+    navigator.clipboard.writeText(textoCompleto);
     var orig = btn.innerText;
     btn.innerText = '✓ 已複製';
     setTimeout(function() { btn.innerText = orig; }, 1800);
@@ -1268,6 +1270,20 @@ if (newsletterForm) {
     msgEl.textContent = lang === "tw" ? "❌ 發送失敗，請稍後再試。" : "❌ 发送失败，请稍后再试。";
   }
 }
+  window.addEventListener('DOMContentLoaded', function() {
+  var params = new URLSearchParams(window.location.search);
+  var nIdx = params.get('noticia');
+  if (nIdx !== null) {
+    var art = document.querySelector('#news-list .news-entry[data-idx="' + nIdx + '"]');
+    if (art) {
+      var h3 = art.querySelector('h3');
+      var body = art.querySelector('div[style*="display: none"]');
+      if (body) body.style.display = 'block';
+      if (h3) document.title = h3.innerText.trim() + ' | XH 律師事務所';
+      art.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+});
 </script>
 </body>
 </html>
