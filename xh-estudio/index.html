@@ -1279,25 +1279,53 @@ if (newsletterForm) {
     msgEl.textContent = lang === "tw" ? "❌ 發送失敗，請稍後再試。" : "❌ 发送失败，请稍后再试。";
   }
 }
- window.addEventListener('load', function() {
-  setTimeout(function() {
-    var params = new URLSearchParams(window.location.search);
-    var nIdx = params.get('noticia');
-    if (nIdx !== null) {
-      var art = document.querySelector('#news-list .news-entry[data-idx="' + nIdx + '"]');
-      if (art) {
-        var h3 = art.querySelector('h3');
-        var body = art.querySelector('div[style*="display: none"]') || art.querySelector('div:last-of-type');
-        if (body) body.style.display = 'block';
-        if (h3) document.title = h3.innerText.trim() + ' | XH 律師事務所';
-        art.style.backgroundColor = '#fef9c3';
-        art.style.transition = 'background-color 1.5s ease';
-        art.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function() { art.style.backgroundColor = ''; }, 3000);
+ function abrirNoticiaCompartida() {
+  var params = new URLSearchParams(window.location.search);
+  var nIdx = params.get('noticia');
+  if (nIdx === null) return;
+
+  var intentos = 0;
+  var intervalo = setInterval(function() {
+    intentos++;
+    var art = document.querySelector('#news-list .news-entry[data-idx="' + nIdx + '"]');
+
+    if (!art && typeof noticias !== 'undefined' && noticias[nIdx]) {
+      var btnSig = document.querySelector('#news-pagination button:last-child');
+      if (btnSig && !btnSig.disabled) {
+        btnSig.click();
+        return;
       }
     }
-  }, 400);
-});
+
+    if (art) {
+      clearInterval(intervalo);
+      var h3 = art.querySelector('h3');
+      var body = art.querySelector('div[style*="display"]');
+      if (body && body.style.display === 'none') {
+        if (typeof toggleNoticia === 'function' && h3) {
+          toggleNoticia(h3);
+        } else {
+          body.style.display = 'block';
+        }
+      }
+      if (h3) {
+        document.title = h3.innerText.trim() + ' | XH 律師事務所';
+      }
+      art.style.scrollMarginTop = '90px';
+      art.style.backgroundColor = '#fef9c3';
+      art.style.borderRadius = '8px';
+      art.style.transition = 'background-color 1.8s ease';
+      art.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function() {
+        art.style.backgroundColor = '';
+      }, 3500);
+    }
+
+    if (intentos > 20) clearInterval(intervalo);
+  }, 200);
+}
+
+window.addEventListener('load', abrirNoticiaCompartida);
 </script>
 </body>
 </html>
