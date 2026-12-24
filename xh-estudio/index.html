@@ -420,7 +420,34 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
     border-color: #cbd5e1 !important;
     background: #f1f5f9 !important;
   }
-
+#news-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  text-align: left !important;
+}
+#news-list .news-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+  gap: 6px !important;
+}
+#news-list .news-entry .share-wrap {
+  float: none !important;
+  align-self: flex-end !important;
+  margin: 0 0 2px 0 !important;
+}
+#news-list .news-entry h3 {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+}
   /* 2. Cuadro de suscripción sobrio (estilo editorial/jurídico) */
   .sub-card {
   display: flex;
