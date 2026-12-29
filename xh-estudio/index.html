@@ -105,25 +105,33 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
 .opt-wa { color: #16a34a; font-weight: 600; }
 .opt-wx { color: #07c160; font-weight: 600; }
 
-/* Fuerza a que TODOS los elementos dentro de #news-list vayan a la izquierda y con letra más chica */
+/* 1. Fuerza a que cada tarjeta de noticia ocupe todo el ancho y alinee a la izquierda */
+#news-list > div,
+#news-list details,
+#news-list summary,
+#news-list .news-item {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: 100% !important;
+  gap: 6px !important;
+}
+
+/* 2. Controla el tamaño de letra de todos los títulos y textos de la lista */
 #news-list * {
   font-size: 0.9rem !important;
   line-height: 1.4 !important;
   text-align: left !important;
 }
 
-/* Mantiene el botón Compartir chiquito y pegado al final del título */
-#news-list summary {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
-}
-
+/* 3. Manda el botón Compartir al final de cada título sin empujar nada */
 #news-list .share-wrap {
   order: 2 !important;
-  margin-left: 0 !important;
+  display: inline-block !important;
+  margin-left: 4px !important;
 }
 
 #news-list .share-btn {
