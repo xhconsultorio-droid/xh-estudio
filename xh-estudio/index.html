@@ -399,14 +399,32 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
   animation: parpadeoBoton 1.8s infinite ease-in-out !important;
 }
    /* Todas las imágenes de noticias proporcionales */
-#news-list img {
-  display: block !important;
-  width: 100% !important;
-  max-width: 500px !important;
-  height: auto !important;
-  margin: 12px auto !important;
-  border-radius: 8px !important;
-  object-fit: contain !important;
+/* Asegura que TODAS las imágenes de las noticias se ajusten al celular */
+#news-list img,
+.news-content img,
+article img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Evita que las tablas se corten en celulares */
+#news-list table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    border-collapse: collapse !important;
+    font-size: 13px !important;
+}
+
+/* Evita que los enlaces largos (como los de migraciones.gov.ar) rompan el ancho */
+#news-list a,
+#news-list p {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
 }
   /* Botón Compartir: discreto y más chico que el título */
   #news-list button,
