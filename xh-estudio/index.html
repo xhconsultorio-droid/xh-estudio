@@ -105,17 +105,29 @@ footer.contact-block { max-width: 1140px; margin: 0 auto; padding: 48px 24px 24p
 .opt-wa { color: #16a34a; font-weight: 600; }
 .opt-wx { color: #07c160; font-weight: 600; }
 
-/* Achica y alinea a la izquierda los títulos de Últimas novedades */
-#news-list details,
-#news-list summary,
-#news-list h3,
-#news-list h4,
-#news-list a,
-#news-list .news-title {
-  font-size: 0.88rem !important;
+/* Fuerza a que TODOS los elementos dentro de #news-list vayan a la izquierda y con letra más chica */
+#news-list * {
+  font-size: 0.9rem !important;
   line-height: 1.4 !important;
   text-align: left !important;
-  width: 100%;
+}
+
+/* Mantiene el botón Compartir chiquito y pegado al final del título */
+#news-list summary {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+#news-list .share-wrap {
+  order: 2 !important;
+  margin-left: 0 !important;
+}
+
+#news-list .share-btn {
+  font-size: 0.65rem !important;
 }
 </style>
 </head>
