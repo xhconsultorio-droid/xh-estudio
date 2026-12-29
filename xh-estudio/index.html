@@ -1089,18 +1089,17 @@ function renderNoticias(idioma) {
     }
   }
 }
-function toggleDropdown() {
-      document.getElementById('links-dropdown').classList.toggle('open');
-    }
 function toggleNoticia(el) {
-    var contenido = el.nextElementSibling;
-    if (contenido.style.display === "none") {
-      contenido.style.display = "block";
-    } else {
-      contenido.style.display = "none";
-    }
-  }
+  var articulo = el.closest('.news-entry');
+  var contenido = articulo.querySelector('div[style*="display: none"], div[style*="display: block"]');
+  if (!contenido) return;
 
+  if (contenido.style.display === "none") {
+    contenido.style.display = "block";
+  } else {
+    contenido.style.display = "none";
+  }
+}
     document.addEventListener('click', function(e) {
       var dd = document.getElementById('links-dropdown');
       if (dd && !dd.contains(e.target)) { dd.classList.remove('open'); }
